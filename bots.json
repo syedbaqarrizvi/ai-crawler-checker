@@ -176,5 +176,30 @@
       "ua": null,
       "docs": "https://datatracker.ietf.org/doc/draft-kelley-aipref-training-preference-signal/"
     }
+  ],
+  "directives": {
+    "noindex": "Keeps the page out of search results, and so out of AI answers built on search, such as AI Overviews.",
+    "none": "Same as noindex, nofollow: the page is kept out of search and search-based AI answers.",
+    "nosnippet": "Google will not use the page's text in snippets, AI Overviews or AI Mode.",
+    "max-snippet:0": "Same effect as nosnippet for Google's snippets and AI features.",
+    "noarchive": "Bing currently treats this as limiting use in AI answers; its new AI preferences replace it from 1 March 2027.",
+    "nocache": "Bing currently treats this as limiting use in AI answers; its new AI preferences replace it from 1 March 2027.",
+    "noai": "Not a recognised standard: the major AI providers do not document support for it.",
+    "noimageai": "Not a recognised standard: the major AI providers do not document support for it.",
+    "ai-training:disallow": "Bing: content must not be used to train generative AI models.",
+    "ai-grounding:disallow": "Bing: content must not be used to ground AI answers such as Copilot.",
+    "ai-grounding:disallowextended": "Bing: grounding allowed in Microsoft's own products only, not third-party services."
+  },
+  "page_agents": [
+    "robots",
+    "googlebot",
+    "bingbot",
+    "gptbot",
+    "claudebot",
+    "perplexitybot",
+    "google-extended",
+    "oai-searchbot",
+    "applebot",
+    "ccbot"
   ]
 }

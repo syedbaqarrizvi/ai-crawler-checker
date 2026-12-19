@@ -123,19 +123,6 @@ def is_allowed(rules: list[Rule], path: str) -> tuple[bool, Rule | None]:
 
 DIRECTIVE_KEYS = {"max-snippet", "max-image-preview", "max-video-preview", "unavailable_after",
                   "ai-training", "ai-grounding"}
-MEANINGS = {
-    "noindex": "Keeps the page out of search results, and so out of AI answers built on search, such as AI Overviews.",
-    "none": "Same as noindex, nofollow: the page is kept out of search and search-based AI answers.",
-    "nosnippet": "Google will not use the page's text in snippets, AI Overviews or AI Mode.",
-    "max-snippet:0": "Same effect as nosnippet for Google's snippets and AI features.",
-    "noarchive": "Bing currently treats this as limiting use in AI answers; its new AI preferences replace it from 1 March 2027.",
-    "nocache": "Bing currently treats this as limiting use in AI answers; its new AI preferences replace it from 1 March 2027.",
-    "noai": "Not a recognised standard: the major AI providers do not document support for it.",
-    "noimageai": "Not a recognised standard: the major AI providers do not document support for it.",
-    "ai-training:disallow": "Bing: content must not be used to train generative AI models.",
-    "ai-grounding:disallow": "Bing: content must not be used to ground AI answers such as Copilot.",
-    "ai-grounding:disallowextended": "Bing: grounding allowed in Microsoft's own products only, not third-party services.",
-}
 
 
 class _MetaParser(HTMLParser):
@@ -155,15 +142,15 @@ def _split_directives(value: str) -> list[str]:
     return [d.strip().lower().replace(" ", "") for d in value.split(",") if d.strip()]
 
 
-def page_signals(html: str, headers: dict) -> list[dict]:
+def page_signals(html: str, headers: dict, bots: dict | None = None) -> list[dict]:
     """Robots directives that affect search or AI use, from meta tags and X-Robots-Tag."""
+    bots = bots or load_bots()
+    meanings = bots["directives"]
+    known_agents = set(bots["page_agents"])
     found: list[dict] = []
-    known_agents = {"robots", "googlebot", "bingbot", "gptbot", "claudebot", "perplexitybot", "google-extended",
-                    "oai-searchbot", "applebot", "ccbot"}
 
     def add(source: str, agent: str, directive: str) -> None:
-        base = directive if directive in MEANINGS else directive.split(":")[0]
-        meaning = MEANINGS.get(directive) or MEANINGS.get(base)
+        meaning = meanings.get(directive) or meanings.get(directive.split(":")[0])
         if meaning:
             found.append({"source": source, "applies_to": agent, "directive": directive, "meaning": meaning})
 
@@ -262,7 +249,7 @@ def check_site(url: str, session: requests.Session | None = None, bots: dict | N
         xrt = page.raw.headers.getlist("X-Robots-Tag") if hasattr(page.raw.headers, "getlist") else \
             ([page.headers["X-Robots-Tag"]] if "X-Robots-Tag" in page.headers else [])
         report.signals = page_signals(page.text if "html" in page.headers.get("Content-Type", "") else "",
-                                      {"x-robots-tag": xrt})
+                                      {"x-robots-tag": xrt}, bots)
     except requests.RequestException:
         pass
 
