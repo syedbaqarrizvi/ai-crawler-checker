@@ -1,0 +1,180 @@
+{
+  "_about": "AI and search crawlers checked by ai_crawler_checker.py, with the robots.txt token each provider documents. 'group' is what the crawler is used for. Update this file when providers add or rename crawlers. Checked against provider documentation in December 2026.",
+  "groups": {
+    "training": "AI model training",
+    "ai-search": "AI search and answers",
+    "user": "Fetches a user asked for",
+    "search": "Search engines (also feed AI answers)",
+    "shared": "Shared AI training preference"
+  },
+  "bots": [
+    {
+      "token": "GPTBot",
+      "company": "OpenAI",
+      "group": "training",
+      "note": "Collects content that may be used to train OpenAI's models. Blocking it does not remove you from ChatGPT search.",
+      "ua": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.3; +https://openai.com/gptbot",
+      "docs": "https://developers.openai.com/api/docs/bots"
+    },
+    {
+      "token": "OAI-SearchBot",
+      "company": "OpenAI",
+      "group": "ai-search",
+      "note": "Shows sites in ChatGPT search answers. Blocking it removes you from ChatGPT search results.",
+      "ua": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-SearchBot/1.4; +https://openai.com/searchbot",
+      "docs": "https://developers.openai.com/api/docs/bots"
+    },
+    {
+      "token": "ChatGPT-User",
+      "company": "OpenAI",
+      "group": "user",
+      "note": "Visits a page when a ChatGPT user asks it to. OpenAI says robots.txt rules may not apply to these user-initiated visits.",
+      "ua": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ChatGPT-User/1.0; +https://openai.com/bot",
+      "docs": "https://developers.openai.com/api/docs/bots"
+    },
+    {
+      "token": "ClaudeBot",
+      "company": "Anthropic",
+      "group": "training",
+      "note": "Collects content that may be used to train Anthropic's models.",
+      "ua": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ClaudeBot/1.0; +claudebot@anthropic.com)",
+      "docs": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"
+    },
+    {
+      "token": "Claude-SearchBot",
+      "company": "Anthropic",
+      "group": "ai-search",
+      "note": "Indexes content for Claude's search results. Blocking it can reduce your visibility in Claude answers.",
+      "ua": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-SearchBot/1.0; +https://www.anthropic.com)",
+      "docs": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"
+    },
+    {
+      "token": "Claude-User",
+      "company": "Anthropic",
+      "group": "user",
+      "note": "Visits a page when a Claude user asks a question that needs it.",
+      "ua": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-User/1.0; +https://www.anthropic.com)",
+      "docs": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"
+    },
+    {
+      "token": "PerplexityBot",
+      "company": "Perplexity",
+      "group": "ai-search",
+      "note": "Surfaces and links sites in Perplexity answers. Perplexity says it is not used to train foundation models.",
+      "ua": "Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)",
+      "docs": "https://docs.perplexity.ai/docs/resources/perplexity-crawlers"
+    },
+    {
+      "token": "Perplexity-User",
+      "company": "Perplexity",
+      "group": "user",
+      "note": "Visits a page when a Perplexity user asks. Perplexity says it generally ignores robots.txt.",
+      "ua": "Mozilla/5.0 (compatible; Perplexity-User/1.0; +https://perplexity.ai/perplexity-user)",
+      "docs": "https://docs.perplexity.ai/docs/resources/perplexity-crawlers"
+    },
+    {
+      "token": "Google-Extended",
+      "company": "Google",
+      "group": "training",
+      "note": "A robots.txt control token, not a crawler. It controls use of your content for Gemini models. It does not affect Google Search, including AI Overviews and AI Mode, which use Googlebot.",
+      "ua": null,
+      "docs": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers"
+    },
+    {
+      "token": "Googlebot",
+      "company": "Google",
+      "group": "search",
+      "note": "Google Search, including AI Overviews and AI Mode. Blocking it removes you from Google.",
+      "ua": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+      "docs": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers"
+    },
+    {
+      "token": "Bingbot",
+      "company": "Microsoft",
+      "group": "search",
+      "note": "Bing Search, which also grounds Copilot answers. Use Bing's page-level AI preferences to control AI use separately.",
+      "ua": "Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)",
+      "docs": "https://www.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0"
+    },
+    {
+      "token": "Applebot-Extended",
+      "company": "Apple",
+      "group": "training",
+      "note": "A robots.txt control token. Disallowing it keeps your content out of Apple's foundation model training.",
+      "ua": null,
+      "docs": "https://support.apple.com/en-us/119829"
+    },
+    {
+      "token": "Applebot",
+      "company": "Apple",
+      "group": "search",
+      "note": "Powers Siri and Spotlight suggestions, which can include AI-generated answers.",
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_5) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.1.1 Safari/605.1.15 (Applebot/0.1; +http://www.apple.com/go/applebot)",
+      "docs": "https://support.apple.com/en-us/119829"
+    },
+    {
+      "token": "DuckAssistBot",
+      "company": "DuckDuckGo",
+      "group": "ai-search",
+      "note": "Fetches pages for DuckDuckGo's AI-assisted answers. DuckDuckGo says the data is not used to train AI models.",
+      "ua": "DuckAssistBot/1.2; (+http://duckduckgo.com/duckassistbot.html)",
+      "docs": "https://duckduckgo.com/duckduckgo-help-pages/results/duckassistbot"
+    },
+    {
+      "token": "CCBot",
+      "company": "Common Crawl",
+      "group": "training",
+      "note": "Builds the open Common Crawl dataset, which is widely used to train AI models.",
+      "ua": "CCBot/2.0 (https://commoncrawl.org/faq/)",
+      "docs": "https://commoncrawl.org/ccbot"
+    },
+    {
+      "token": "Meta-ExternalAgent",
+      "company": "Meta",
+      "group": "training",
+      "note": "Meta says it crawls for uses such as training foundation AI models or improving products by indexing content.",
+      "ua": "meta-externalagent/1.1",
+      "docs": "https://developers.facebook.com/documentation/sharing/webmasters/web-crawlers"
+    },
+    {
+      "token": "Meta-ExternalFetcher",
+      "company": "Meta",
+      "group": "user",
+      "note": "Fetches individual links at a user's request, including for AI agents. Meta says it may bypass robots.txt.",
+      "ua": "meta-externalfetcher/1.1",
+      "docs": "https://developers.facebook.com/documentation/sharing/webmasters/web-crawlers"
+    },
+    {
+      "token": "Amazonbot",
+      "company": "Amazon",
+      "group": "training",
+      "note": "Improves Amazon's products and services; Amazon says the data may be used to train its AI models.",
+      "ua": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Amazonbot/0.1) Chrome/131.0.0.0 Safari/537.36",
+      "docs": "https://developer.amazon.com/docs/amazonbot/amazonbot"
+    },
+    {
+      "token": "Amzn-SearchBot",
+      "company": "Amazon",
+      "group": "ai-search",
+      "note": "Makes content eligible for search experiences such as Alexa. Amazon says it does not crawl for AI model training.",
+      "ua": null,
+      "docs": "https://developer.amazon.com/docs/amazonbot/amazonbot"
+    },
+    {
+      "token": "Bytespider",
+      "company": "ByteDance",
+      "group": "training",
+      "note": "ByteDance's crawler. There is no official documentation; it is commonly blocked as an AI training crawler.",
+      "ua": "Mozilla/5.0 (Linux; Android 5.0) AppleWebKit/537.36 (KHTML, like Gecko) Mobile Safari/537.36 (compatible; Bytespider; spider-feedback@bytedance.com)",
+      "docs": null
+    },
+    {
+      "token": "__usage_ai-training",
+      "company": "Shared standard",
+      "group": "shared",
+      "note": "The shared AI training preference from the IETF AI Preferences draft. Microsoft honours it from February 2027; Google says it intends to support it in early 2027.",
+      "ua": null,
+      "docs": "https://datatracker.ietf.org/doc/draft-kelley-aipref-training-preference-signal/"
+    }
+  ]
+}

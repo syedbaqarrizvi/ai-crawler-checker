@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.csv
+report*.json
+ai-crawlers*.json
+.venv/
